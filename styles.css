@@ -1,0 +1,251 @@
+* {
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: white;
+}
+
+.board-cell {
+    transition: all 0.2s;
+}
+
+.board-cell:hover:not(.disabled) {
+    transform: scale(1.05);
+}
+
+.game-tree-node {
+    transition: all 0.3s;
+}
+
+.game-tree-node.highlight {
+    background-color: #fef3c7;
+    border-color: #f59e0b;
+}
+
+.move-evaluation {
+    font-size: 0.75rem;
+}
+
+/* Tree structure styles */
+.tree-wrapper {
+    font-family: 'Roboto', sans-serif;
+    background: white;
+    min-height: 200px;
+    position: relative;
+}
+
+#tree-section {
+    transition: all 0.3s ease-in-out;
+}
+
+#tree-section.hidden {
+    display: none;
+}
+
+#tree-modal {
+    display: none;
+}
+
+#tree-modal.flex {
+    display: flex;
+}
+
+#node-modal {
+    display: none;
+}
+
+#node-modal.flex {
+    display: flex;
+}
+
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-height: 200px;
+}
+
+.tree-node-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin: 0 15px;
+    min-width: 80px;
+}
+
+.tree-node-wrapper-modal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    margin: 0 10px;
+}
+
+.tree-node-content-modal {
+    background: white;
+    border: 3px solid #e5e7eb;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    padding: 0;
+}
+
+.tree-node-content-modal:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.1);
+}
+
+.tree-node-content-modal.root {
+    border-color: #10b981;
+    border-width: 4px;
+    background: #f0fdf4;
+    width: 60px;
+    height: 60px;
+}
+
+.tree-node-content-modal[data-expanded="true"] {
+    border-color: #8b5cf6;
+}
+
+.tree-children-modal {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tree-node-content {
+    background: white;
+    border: 3px solid #e5e7eb;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    padding: 0;
+}
+
+.tree-node-content:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    transform: scale(1.1);
+}
+
+.tree-node-content.root {
+    border-color: #10b981;
+    border-width: 4px;
+    background: #f0fdf4;
+    width: 70px;
+    height: 70px;
+}
+
+.tree-node-content.selected {
+    border-color: #f59e0b;
+    background: #fef3c7;
+}
+
+.tree-node-content.clicked {
+    border-color: #8b5cf6;
+    background: #f3e8ff;
+}
+
+.tree-node-score {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1;
+}
+
+.tree-node-score.positive {
+    color: #10b981;
+}
+
+.tree-node-score.negative {
+    color: #ef4444;
+}
+
+.tree-node-score.neutral {
+    color: #6b7280;
+}
+
+.tree-children {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    position: relative;
+    margin-top: 50px;
+    padding-top: 20px;
+    width: 100%;
+}
+
+.tree-connector {
+    position: absolute;
+    background: #6b7280;
+    z-index: 1;
+}
+
+.tree-connector.vertical {
+    width: 2px;
+    background: #6b7280;
+}
+
+.tree-connector.horizontal {
+    height: 2px;
+    background: #6b7280;
+}
+
+.tree-branch-container {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    z-index: 1;
+}
+
+.tree-level-label {
+    font-size: 0.75rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* SVG for tree edges */
+.tree-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.tree-svg line {
+    stroke: #6b7280;
+    stroke-width: 2;
+}
